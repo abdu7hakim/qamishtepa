@@ -1,16 +1,30 @@
-# React + Vite
+# Qamishtepa Food frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React va Vite asosidagi mijoz menyusi. Menyu Supabase'dagi `foods` jadvalidan
+faqat mavjud taomlarni o'qiydi; rasmlar `image_url` orqali ko'rsatiladi.
 
-Currently, two official plugins are available:
+## Ishga tushirish
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+```
 
-## React Compiler
+`.env.example` faylidan `.env` nusxa oling va `VITE_SUPABASE_URL` hamda
+`VITE_SUPABASE_ANON_KEY` qiymatlarini kiriting. So'ng:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm run dev
+```
 
-## Expanding the ESLint configuration
+`.env` Git'ga kiritilmaydi. Brauzerga uzatiladigan anon key ommaviy kalitdir;
+`service_role` kalitini frontendga qo'ymang.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Supabase ruxsati
+
+Mijoz menyusi anon rolidan `foods` jadvalidagi `is_available = true` qatorlarni
+o'qiydi. Supabase SQL Editor'da `../supabase/foods_public_read.sql` skriptini
+bir marta bajaring. Skript anon roliga faqat `SELECT` beradi va RLS siyosatini
+mavjud taomlar bilan cheklaydi.
+
+`image_url` ustunida `food-images` public bucket'dagi rasmning public URL'i
+saqlanishi kerak. Frontend hozircha rasm yuklamaydi.

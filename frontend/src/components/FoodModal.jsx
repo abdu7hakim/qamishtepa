@@ -1,3 +1,5 @@
+import foodPlaceholder from '../assets/food-placeholder.svg'
+
 function FoodModal({ isOpen, onClose, food }) {
   if (!isOpen || !food) {
     return null
@@ -20,7 +22,7 @@ function FoodModal({ isOpen, onClose, food }) {
           <img
             alt={food.name}
             className="h-full min-h-[220px] max-h-[360px] w-full object-cover md:max-h-none md:min-h-[500px]"
-            src={food.image}
+            src={food.image_url || foodPlaceholder}
           />
         </div>
 
@@ -35,7 +37,7 @@ function FoodModal({ isOpen, onClose, food }) {
           </button>
 
           <span className="mr-10 inline-flex w-fit rounded-full bg-[#eaf0eb] px-3 py-1 text-xs font-medium text-[#1E3A2F]">
-            {food.tag}
+            {food.category}
           </span>
           <h2
             className="mt-4 pr-8 font-display text-2xl leading-tight text-[#2C2825] sm:text-3xl"
@@ -47,25 +49,9 @@ function FoodModal({ isOpen, onClose, food }) {
             {food.description}
           </p>
 
-          <div className="mt-5">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-[#1E3A2F]">
-              Tarkibi
-            </h3>
-            <ul className="mt-2 flex flex-wrap gap-2">
-              {food.ingredients.map((ingredient) => (
-                <li
-                  className="rounded-full bg-[#F9F6F0] px-3 py-1.5 text-xs text-[#5f574f]"
-                  key={ingredient}
-                >
-                  {ingredient}
-                </li>
-              ))}
-            </ul>
-          </div>
-
           <div className="mt-auto pt-6">
             <p className="text-lg font-semibold text-[#C85A32]">
-              {food.price.toLocaleString('uz-UZ')} UZS
+              {Number(food.price).toLocaleString('uz-UZ')} UZS
             </p>
             <button
               className="mt-4 w-full rounded-lg bg-[#C85A32] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#ad4825] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C85A32]"

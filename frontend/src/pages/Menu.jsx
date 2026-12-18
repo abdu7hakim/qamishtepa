@@ -1,117 +1,9 @@
 import { useEffect, useState } from 'react'
 import FoodCard from '../components/FoodCard.jsx'
 import FoodModal from '../components/FoodModal.jsx'
+import { supabase } from '../supabaseClient.js'
 
-const dishes = [
-  {
-    id: 1,
-    name: "Qazi Go'shti",
-    category: 'Milliy taomlar',
-    tag: "Chef's Choice",
-    badgeTone: 'bg-[#a83216]',
-    ingredients: ["Qazi", 'Qizil piyoz', "Ko'katlar", 'Ziravorlar'],
-    description: "Maxsus ziravorlar bilan yetiltirilgan ot go'shti, barra ko'katlar va qizil piyoz bilan.",
-    price: 85000,
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 2,
-    name: "Kalla Go'shti",
-    category: 'Milliy taomlar',
-    tag: 'Milliy',
-    ingredients: ["Mol go'shti", 'Sarimsoq', 'Ziravorlar'],
-    description: "6 soat dimlab pishirilgan nozik go'sht, sarimsoq sousi va xushbo'y ziravorlar bilan.",
-    price: 72000,
-    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 3,
-    name: 'Xolodes',
-    category: 'Milliy taomlar',
-    tag: 'Bestseller',
-    badgeTone: 'bg-[#876a43]',
-    ingredients: ["Mol go'shti", 'Bulon', 'Xantal'],
-    description: "Mol go'shtining toza bulonidan tayyorlangan an'anaviy muzlatma, xantal bilan.",
-    price: 48000,
-    image: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 4,
-    name: "Toshkent To'y Oshi",
-    category: 'Milliy taomlar',
-    tag: 'Bestseller',
-    badgeTone: 'bg-[#876a43]',
-    ingredients: ['Lazer guruchi', "Mol go'shti", 'Sabzi', 'Mayiz', 'Bedana tuxumi'],
-    description: "Lazer guruchi, sarxil go'sht, sariq sabzi, mayiz va bedana tuxumlari bilan.",
-    price: 65000,
-    image: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 5,
-    name: 'Achichuk Salati',
-    category: 'Salatlar',
-    tag: 'Yengil',
-    ingredients: ['Pomidor', 'Qizil piyoz', 'Rayhon'],
-    description: "Yupqa tilimlangan yangi pomidor, qizil piyoz va rayhon.",
-    price: 28000,
-    image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 6,
-    name: 'Tandir Somsa',
-    category: 'Milliy taomlar',
-    tag: 'Milliy',
-    ingredients: ['Qatlama xamir', "Mol go'shti", 'Piyoz', 'Ziravorlar'],
-    description: "Mayin qatlamli xamir, maydalangan go'sht va xushbo'y ziravorlar uyg'unligi.",
-    price: 32000,
-    image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 7,
-    name: 'Buxorocha Shashlik',
-    category: 'Milliy taomlar',
-    tag: 'Milliy',
-    ingredients: ["Qo'y go'shti", 'Piyoz', 'Ziravorlar'],
-    description: "Tandirda mayin dudlangan qo'y go'shti va piyoz halqalari.",
-    price: 42000,
-    image: 'https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 8,
-    name: 'Anorli Samarqand Choyi',
-    category: 'Ichimliklar',
-    tag: 'Ichimlik',
-    badgeTone: 'bg-[#806049]',
-    ingredients: ['Qora choy', 'Anor', "Tog' o'tlari"],
-    description: "Tog' o'tlari, sarxil anor va yangi siqilgan anor sharbatidan damlangan choy.",
-    price: 24000,
-    image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 9,
-    name: 'Qamishtepa Burger',
-    category: 'Fast Food',
-    tag: 'Fast Food',
-    badgeTone: 'bg-[#a83216]',
-    ingredients: ["Mol go'shti", 'Bulochka', 'Pishloq', 'Sabzavotlar', 'Sous'],
-    description: "Mol go'shtidan kotlet, pishloq, yangi sabzavotlar va uy sousi.",
-    price: 39000,
-    image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=85',
-  },
-  {
-    id: 10,
-    name: 'Hot Dog',
-    category: 'Fast Food',
-    tag: 'Fast Food',
-    badgeTone: 'bg-[#a83216]',
-    ingredients: ['Sosiska', 'Bulochka', 'Xantal', 'Sous'],
-    description: "Grilda pishgan sosiska, yumshoq bulochka va maxsus souslar.",
-    price: 27000,
-    image: 'https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=800&q=85',
-  },
-]
-
-const categories = ['Barchasi', 'Milliy taomlar', 'Fast Food', 'Ichimliklar', 'Salatlar']
+const defaultCategories = ['Milliy taomlar', 'Fast Food', 'Ichimliklar', 'Salatlar']
 
 function SearchIcon() {
   return (
@@ -140,9 +32,52 @@ function FireIcon() {
 }
 
 function Menu() {
+  const [foods, setFoods] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
   const [activeCategory, setActiveCategory] = useState('Barchasi')
   const [selectedDish, setSelectedDish] = useState(null)
+
+  useEffect(() => {
+    let isMounted = true
+
+    async function loadFoods() {
+      try {
+        const { data, error: queryError } = await supabase
+          .from('foods')
+          .select('*')
+          .eq('is_available', true)
+          .order('created_at', { ascending: false })
+
+        if (queryError) {
+          throw queryError
+        }
+
+        if (isMounted) {
+          setFoods(data ?? [])
+          setError('')
+        }
+      } catch (loadError) {
+        if (isMounted) {
+          setError(
+            typeof loadError?.message === 'string'
+              ? loadError.message
+              : 'Menyuni yuklashda noma’lum xatolik yuz berdi.',
+          )
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false)
+        }
+      }
+    }
+
+    loadFoods()
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   useEffect(() => {
     document.title =
@@ -151,11 +86,18 @@ function Menu() {
         : `${activeCategory} | Qamishtepa Food`
   }, [activeCategory])
 
+  const categories = [
+    ...new Set([
+      'Barchasi',
+      ...defaultCategories,
+      ...foods.map((food) => food.category).filter(Boolean),
+    ]),
+  ]
   const normalizedQuery = searchQuery.trim().toLocaleLowerCase()
-  const visibleDishes = dishes.filter((dish) => {
+  const visibleFoods = foods.filter((food) => {
     const matchesCategory =
-      activeCategory === 'Barchasi' || dish.category === activeCategory
-    const matchesName = dish.name.toLocaleLowerCase().includes(normalizedQuery)
+      activeCategory === 'Barchasi' || food.category === activeCategory
+    const matchesName = food.name.toLocaleLowerCase().includes(normalizedQuery)
 
     return matchesCategory && matchesName
   })
@@ -252,13 +194,21 @@ function Menu() {
             <p className="mt-1 text-[10px] text-[#806f66]">Qamishtepa oshpazining shaxsiy tavsiyalari</p>
           </div>
           <span className="mb-1 rounded-full border border-[#efcfc1] bg-[#f9e9e2] px-2.5 py-1 text-[9px] text-[#a83216]">
-            {visibleDishes.length} ta saralangan
+            {visibleFoods.length} ta saralangan
           </span>
         </div>
 
-        {visibleDishes.length > 0 ? (
+        {loading ? (
+          <p className="mt-8 rounded-md border border-[#f1e7e1] bg-white p-8 text-center text-sm text-[#806f66]" role="status">
+            Menyu yuklanmoqda...
+          </p>
+        ) : error ? (
+          <p className="mt-8 rounded-md border border-red-200 bg-white p-8 text-center text-sm text-red-700" role="alert">
+            Menyuni yuklab bo‘lmadi: {error}
+          </p>
+        ) : visibleFoods.length > 0 ? (
           <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-            {visibleDishes.map((food) => (
+            {visibleFoods.map((food) => (
               <FoodCard key={food.id} food={food} onView={setSelectedDish} />
             ))}
           </div>

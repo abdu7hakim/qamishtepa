@@ -1,3 +1,5 @@
+import foodPlaceholder from '../assets/food-placeholder.svg'
+
 function EyeIcon() {
   return (
     <svg
@@ -26,14 +28,12 @@ function FoodCard({ food, onView }) {
           alt={food.name}
           className="h-full w-full object-cover transition-transform duration-300 hover:scale-[1.04]"
           loading="lazy"
-          src={food.image}
+          src={food.image_url || foodPlaceholder}
         />
         <span
-          className={`absolute left-2 top-2 rounded-full px-2 py-1 text-[9px] font-semibold leading-none text-white ${
-            food.badgeTone ?? 'bg-[#285d4f]'
-          }`}
+          className="absolute left-2 top-2 rounded-full bg-[#285d4f] px-2 py-1 text-[9px] font-semibold leading-none text-white"
         >
-          {food.tag}
+          {food.category}
         </span>
       </div>
       <div className="p-3">
@@ -45,7 +45,7 @@ function FoodCard({ food, onView }) {
         </p>
         <div className="mt-2 flex items-center justify-between gap-2">
           <span className="text-[12px] font-semibold text-[#a83216]">
-            {food.price.toLocaleString('uz-UZ')} UZS
+            {Number(food.price).toLocaleString('uz-UZ')} UZS
           </span>
           <button
             aria-label={`${food.name} haqida batafsil`}

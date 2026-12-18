@@ -1,17 +1,38 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import Menu from './pages/Menu';
 import About from './pages/About';
 
+const AdminGuard = lazy(() => import('./components/AdminGuard'));
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const AdminLogin = lazy(() => import('./pages/AdminLogin'));
+
 function App() {
   return (
     <Router>
-      <Layout>
+      <Suspense
+        fallback={
+          <main className="grid min-h-screen place-items-center bg-[#F9F6F0] p-5 text-sm text-[#76665e]">
+            Yuklanmoqda...
+          </main>
+        }
+      >
         <Routes>
-          <Route path="/" element={<Menu />} />
-          <Route path="/about" element={<About />} />
+          <Route path="/" element={<Layout><Menu /></Layout>} />
+          <Route path="/menu" element={<Layout><Menu /></Layout>} />
+          <Route path="/about" element={<Layout><About /></Layout>} />
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route
+            path="/admin"
+            element={
+              <AdminGuard>
+                <AdminDashboard />
+              </AdminGuard>
+            }
+          />
         </Routes>
-      </Layout>
+      </Suspense>
     </Router>
   );
 }
